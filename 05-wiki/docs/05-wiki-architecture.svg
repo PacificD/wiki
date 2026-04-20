@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 980" width="1440" height="980">
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#f97316"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6b7280"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      text { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { font-size: 26px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 13px; font-weight: 400; fill: #6b7280; }
+      .section { font-size: 12px; font-weight: 700; fill: #2563eb; letter-spacing: 1.2px; }
+      .section-sub { font-size: 11px; font-weight: 400; fill: #94a3b8; }
+      .node-title { font-size: 15px; font-weight: 600; fill: #111827; }
+      .node-sub { font-size: 11px; font-weight: 400; fill: #6b7280; }
+      .node-type { font-size: 10px; font-weight: 700; fill: #9ca3af; letter-spacing: 0.08em; }
+      .label { font-size: 11px; font-weight: 500; fill: #6b7280; }
+      .legend-text { font-size: 11px; font-weight: 400; fill: #6b7280; }
+      .footnote { font-size: 11px; font-weight: 400; fill: #94a3b8; }
+    </style>
+  </defs>
+  <rect width="1440" height="980" fill="#ffffff"/>
+  <text x="720" y="44" text-anchor="middle" class="title">05-Wiki Docs Architecture</text>
+  <text x="720" y="66" text-anchor="middle" class="subtitle">React Router v7 SSR · Netlify Functions · Password-gated docs with note/taxonomy relationships</text>
+  <rect x="40" y="88" width="1360" height="152" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="58" y="110" class="section">01 · CONTENT SOURCES</text>
+  <text x="58" y="126" class="section-sub">Obsidian vault markdown — the single source of truth</text>
+  <rect x="80" y="140" width="280" height="86" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="220" y="158" text-anchor="middle" class="node-type">CONTENT</text>
+  <text x="220" y="178" text-anchor="middle" class="node-title">02-Notes/</text>
+  <text x="220" y="195" text-anchor="middle" class="node-sub">Markdown + YAML frontmatter</text>
+  <text x="220" y="210" text-anchor="middle" class="node-sub">categories · subjects · status · date</text>
+  <rect x="420" y="140" width="240" height="86" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="540" y="158" text-anchor="middle" class="node-type">TAXONOMY</text>
+  <text x="540" y="178" text-anchor="middle" class="node-title">03-Categories/</text>
+  <text x="540" y="195" text-anchor="middle" class="node-sub">Newsletter · SOP · Tweet …</text>
+  <text x="540" y="210" text-anchor="middle" class="node-sub">Navigation by format/type</text>
+  <rect x="720" y="140" width="240" height="86" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="840" y="158" text-anchor="middle" class="node-type">TAXONOMY</text>
+  <text x="840" y="178" text-anchor="middle" class="node-title">04-Subjects/</text>
+  <text x="840" y="195" text-anchor="middle" class="node-sub">AI · Psychology · Productivity …</text>
+  <text x="840" y="210" text-anchor="middle" class="node-sub">Navigation by topic</text>
+  <rect x="1030" y="130" width="340" height="96" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="1200" y="148" text-anchor="middle" class="node-type">RELATIONSHIP MODEL</text>
+  <text x="1200" y="170" text-anchor="middle" class="node-title">Taxonomy Model (M:N)</text>
+  <text x="1200" y="188" text-anchor="middle" class="node-sub">Notes ←[[wikilink]]→ Categories</text>
+  <text x="1200" y="203" text-anchor="middle" class="node-sub">Notes ←[[wikilink]]→ Subjects</text>
+  <text x="1200" y="218" text-anchor="middle" class="node-sub">Reverse index: noteRoutePaths per taxonomy</text>
+  <path d="M 360,170 L 1030,160" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <rect x="615" y="152" width="148" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="689" y="165" text-anchor="middle" class="label">frontmatter [[wikilinks]]</text>
+  <path d="M 660,190 L 1030,180" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <rect x="790" y="176" width="100" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="840" y="189" text-anchor="middle" class="label">category entries</text>
+  <path d="M 960,200 L 1030,198" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <rect x="792" y="198" width="96" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="840" y="211" text-anchor="middle" class="label">subject entries</text>
+  <rect x="40" y="254" width="1360" height="190" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="58" y="276" class="section">02 · BUILD + SERVER CONTENT</text>
+  <text x="58" y="292" class="section-sub">Content manifest generated at build time; consumed server-side only</text>
+  <rect x="80" y="310" width="260" height="70" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="210" y="328" text-anchor="middle" class="node-type">BUILD SCRIPT</text>
+  <text x="210" y="348" text-anchor="middle" class="node-title">generate-content-manifest.ts</text>
+  <text x="210" y="366" text-anchor="middle" class="node-sub">Scans md files · parses frontmatter · builds tree</text>
+  <rect x="410" y="300" width="300" height="90" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="560" y="318" text-anchor="middle" class="node-type">GENERATED ARTIFACT</text>
+  <text x="560" y="338" text-anchor="middle" class="node-title">content-manifest.json</text>
+  <text x="560" y="356" text-anchor="middle" class="node-sub">notes[] · taxonomies.categories[]</text>
+  <text x="560" y="370" text-anchor="middle" class="node-sub">taxonomies.subjects[] · noteTree</text>
+  <text x="560" y="384" text-anchor="middle" class="node-sub">taxonomyTree · wikiLinkMap</text>
+  <rect x="780" y="300" width="280" height="90" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="784" y="304" width="272" height="82" rx="7" fill="none" stroke="#fca5a5" stroke-width="1" opacity="0.6"/>
+  <text x="920" y="318" text-anchor="middle" class="node-type">SERVER-ONLY</text>
+  <text x="920" y="338" text-anchor="middle" class="node-title">manifest.server.ts</text>
+  <text x="920" y="356" text-anchor="middle" class="node-sub">getNoteByPath() · getTaxonomyBySlug()</text>
+  <text x="920" y="370" text-anchor="middle" class="node-sub">WikiLink → markdown link replacement</text>
+  <text x="920" y="384" text-anchor="middle" class="node-sub">rawBody stays server-side only</text>
+  <rect x="1130" y="310" width="240" height="70" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="1250" y="328" text-anchor="middle" class="node-type">SSR DATA LOADERS</text>
+  <text x="1250" y="348" text-anchor="middle" class="node-title">Route Loaders</text>
+  <text x="1250" y="366" text-anchor="middle" class="node-sub">home · note · taxonomy · not-found</text>
+  <path d="M 220,226 L 220,310" fill="none" stroke="#f97316" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <path d="M 540,226 L 540,300 L 320,300 L 320,310" fill="none" stroke="#f97316" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <path d="M 840,226 L 840,306 L 340,306 L 340,320" fill="none" stroke="#f97316" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <rect x="130" y="237" width="130" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="195" y="250" text-anchor="middle" class="label">markdown + frontmatter</text>
+  <path d="M 340,345 L 410,345" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="345" y="336" width="60" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="375" y="349" text-anchor="middle" class="label">generates</text>
+  <path d="M 710,345 L 780,345" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="718" y="336" width="56" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="746" y="349" text-anchor="middle" class="label">imports</text>
+  <path d="M 1060,345 L 1130,345" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="1070" y="336" width="56" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="1098" y="349" text-anchor="middle" class="label">page data</text>
+  <rect x="40" y="458" width="1360" height="218" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="58" y="480" class="section">03 · SSR + AUTH RUNTIME</text>
+  <text x="58" y="496" class="section-sub">Every protected request checked before any HTML is rendered</text>
+  <rect x="80" y="520" width="200" height="60" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="180" y="538" text-anchor="middle" class="node-type">ENTRY</text>
+  <text x="180" y="560" text-anchor="middle" class="node-title">Browser Request</text>
+  <rect x="350" y="505" width="260" height="90" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="354" y="509" width="252" height="82" rx="7" fill="none" stroke="#c4b5fd" stroke-width="1" opacity="0.6"/>
+  <text x="480" y="523" text-anchor="middle" class="node-type">EDGE / SSR</text>
+  <text x="480" y="545" text-anchor="middle" class="node-title">Netlify SSR Runtime</text>
+  <text x="480" y="563" text-anchor="middle" class="node-sub">@netlify/vite-plugin-react-router</text>
+  <text x="480" y="577" text-anchor="middle" class="node-sub">Netlify Functions runtime</text>
+  <rect x="680" y="505" width="280" height="90" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="820" y="523" text-anchor="middle" class="node-type">MIDDLEWARE · root.tsx</text>
+  <text x="820" y="545" text-anchor="middle" class="node-title">Root Loader Auth Gate</text>
+  <text x="820" y="563" text-anchor="middle" class="node-sub">requireAuthenticatedRequest()</text>
+  <text x="820" y="577" text-anchor="middle" class="node-sub">Checks every non-public route</text>
+  <text x="820" y="591" text-anchor="middle" class="node-sub">PUBLIC: /login · /assets · /favicon.ico</text>
+  <rect x="1030" y="505" width="340" height="90" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="1200" y="523" text-anchor="middle" class="node-type">AUTH</text>
+  <text x="1200" y="545" text-anchor="middle" class="node-title">Login + Session</text>
+  <text x="1200" y="563" text-anchor="middle" class="node-sub">Shared password → signed HTTP-only cookie</text>
+  <text x="1200" y="577" text-anchor="middle" class="node-sub">docs_gate_session · 30-day TTL</text>
+  <text x="1200" y="591" text-anchor="middle" class="node-sub">DOCS_AUTH_VERSION rotates all sessions</text>
+  <rect x="680" y="618" width="280" height="48" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="820" y="636" text-anchor="middle" class="node-type">REDIRECT</text>
+  <text x="820" y="654" text-anchor="middle" class="node-sub">302 → /login?redirectTo=originalPath</text>
+  <path d="M 820,595 L 820,618" fill="none" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <rect x="824" y="597" width="94" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="871" y="610" text-anchor="middle" class="label">unauthenticated</text>
+  <path d="M 960,642 L 1030,595" fill="none" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <path d="M 1030,535 L 960,535" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="964" y="527" width="136" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="1032" y="540" text-anchor="middle" class="label">Set-Cookie + redirect</text>
+  <path d="M 280,550 L 350,550" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="282" y="541" width="66" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="315" y="554" text-anchor="middle" class="label">HTTP req</text>
+  <path d="M 610,550 L 680,550" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <rect x="618" y="541" width="60" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="648" y="554" text-anchor="middle" class="label">SSR req</text>
+  <path d="M 880,505 L 880,450 L 1250,450 L 1250,380" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="884" y="440" width="110" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="939" y="453" text-anchor="middle" class="label">authenticated only</text>
+  <rect x="40" y="690" width="1360" height="148" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="58" y="712" class="section">04 · CLIENT EXPERIENCE</text>
+  <text x="58" y="728" class="section-sub">Authenticated users browse notes and taxonomies through protected SSR routes</text>
+  <rect x="80" y="748" width="200" height="60" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="180" y="766" text-anchor="middle" class="node-type">ROUTE  /</text>
+  <text x="180" y="788" text-anchor="middle" class="node-title">Home</text>
+  <rect x="340" y="748" width="240" height="60" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="460" y="766" text-anchor="middle" class="node-type">ROUTE  /notes/*</text>
+  <text x="460" y="788" text-anchor="middle" class="node-title">Note Page</text>
+  <text x="460" y="802" text-anchor="middle" class="node-sub">MarkdownContent + MetadataBar</text>
+  <rect x="640" y="748" width="300" height="60" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="790" y="766" text-anchor="middle" class="node-type">ROUTE  /taxonomies/:type/*</text>
+  <text x="790" y="788" text-anchor="middle" class="node-title">Taxonomy Page</text>
+  <text x="790" y="802" text-anchor="middle" class="node-sub">NoteList filtered by category/subject</text>
+  <rect x="1010" y="740" width="360" height="80" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="1190" y="758" text-anchor="middle" class="node-type">UI SHELL</text>
+  <text x="1190" y="780" text-anchor="middle" class="node-title">App Shell</text>
+  <text x="1190" y="798" text-anchor="middle" class="node-sub">FolderTree · TableOfContents · MetadataBar</text>
+  <text x="1190" y="812" text-anchor="middle" class="node-sub">Protected navigation with sidebar</text>
+  <path d="M 1210,380 L 1210,450 L 180,450 L 180,682 L 180,748" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 1250,380 L 1250,444 L 460,444 L 460,688 L 460,748" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 1290,380 L 1290,438 L 790,438 L 790,694 L 790,748" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 280,778 L 1010,780" fill="none" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <path d="M 580,778 L 1010,780" fill="none" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <path d="M 940,778 L 1010,780" fill="none" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <path d="M 1370,178 L 1400,178 L 1400,778 L 940,778" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="6 3" marker-end="url(#arrow-purple)"/>
+  <rect x="1386" y="469" width="44" height="18" rx="4" fill="#ffffff" opacity="0.95"/>
+  <text x="1408" y="482" text-anchor="middle" class="label">M:N</text>
+  <rect x="50" y="856" width="750" height="68" rx="10" fill="#f9fafb" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="64" y1="872" x2="92" y2="872" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="98" y="876" class="legend-text">SSR request / data read</text>
+  <line x1="64" y1="890" x2="92" y2="890" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="98" y="894" class="legend-text">Generated data / session write</text>
+  <line x1="64" y1="908" x2="92" y2="908" stroke="#f97316" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <text x="98" y="912" class="legend-text">Markdown + frontmatter</text>
+  <line x1="314" y1="872" x2="342" y2="872" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="348" y="876" class="legend-text">Routing / taxonomy relation</text>
+  <line x1="314" y1="890" x2="342" y2="890" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="348" y="894" class="legend-text">Redirect / auth response</text>
+  <line x1="314" y1="908" x2="342" y2="908" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <text x="348" y="912" class="legend-text">Navigation to App Shell</text>
+  <text x="50" y="948" class="footnote">Notes are source content. Categories and Subjects are taxonomy sources. Taxonomy pages display reverse-indexed notes per category/subject. WikiLinks in markdown are resolved to route links at serve time.</text>
+</svg>

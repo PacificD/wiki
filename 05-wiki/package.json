@@ -1,0 +1,50 @@
+{
+  "name": "wiki",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "react-router dev",
+    "build:content": "tsx scripts/generate-content-manifest.ts",
+    "build": "pnpm build:content && react-router build",
+    "preview": "react-router-serve ./build/server/server-build.js",
+    "test": "vitest run --exclude tests/e2e/**",
+    "test:watch": "vitest --exclude tests/e2e/**",
+    "test:e2e": "pnpm build && playwright test",
+    "check": "tsc --noEmit",
+    "dev-pwd": "DOCS_SHARED_PASSWORD='qqq' DOCS_SESSION_SECRET=secret DOCS_AUTH_VERSION=v1 pnpm dev"
+  },
+  "dependencies": {
+    "@netlify/vite-plugin-react-router": "^3.1.1",
+    "@react-router/node": "^7.14.0",
+    "gray-matter": "^4.0.3",
+    "isbot": "^5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "react-router": "^7.14.0",
+    "react-router-dom": "^7.14.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@netlify/vite-plugin": "^2.11.5",
+    "@playwright/test": "^1.54.2",
+    "@react-router/dev": "^7.14.0",
+    "@react-router/serve": "^7.14.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "jsdom": "^26.0.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3",
+    "vite": "^5.4.14",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.4"
+  }
+}
